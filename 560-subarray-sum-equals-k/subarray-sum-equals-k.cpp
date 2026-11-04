@@ -1,27 +1,25 @@
 class Solution {
 public:
-    int subarraySum(vector<int>& arr, int k) {
-        int n = arr.size(); // taking the size of the array
-        
-        int ans = 0; // ans variable to store our count
-        
-        for(int i = 0; i < n; i++) // traverse from the array
-        {
-            int sum = arr[i]; // provide sum with arr[i]
-            
-            if(sum == k) // if element itself equal to k, then also increment count
-                ans++;
-            
-            for(int j = i + 1; j < n; j++) // now moving forward,
-            {
-                sum += arr[j]; // add elements with sum
-                
-                if(sum == k) // if at any point they become equal to k
-                    ans++; // increment answer
+    int subarraySum(vector<int>& nums, int k) {
+        unordered_map<int, int> mp;
+
+        mp[0] = 1;
+
+        int prefixSum = 0;
+        int count = 0;
+
+        for (int num : nums) {
+            prefixSum += num;
+
+            int remaining = prefixSum - k;
+
+            if (mp.find(remaining) != mp.end()) {
+                count += mp[remaining];
             }
-            
+
+            mp[prefixSum]++;
         }
-        
-        return ans; // and at last, return answer
+
+        return count;
     }
 };
